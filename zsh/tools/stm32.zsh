@@ -1,9 +1,23 @@
+# STM32 development environment
+export STM32_CUBEMX_HOME="$HOME/tools/stm32/cubemx"
+export STM32_CUBECLT_HOME="$HOME/tools/stm32/cubeclt"
+
+typeset -U path
+
+# STM32CubeMX
+if [[ -d "$STM32_CUBEMX_HOME" ]]; then
+  function STM32CubeMX() {
+    (
+      cd "$STM32_CUBEMX_HOME" || exit 1
+      ./STM32CubeMX "$@"
+    )
+  }
+fi
+
 # STM32CubeCLT
 path=(
-  /opt/ST/STM32CubeCLT_1.20.0/GNU-tools-for-STM32/bin
-  /opt/ST/STM32CubeCLT_1.20.0/STM32CubeProgrammer/bin
-  /opt/ST/STM32CubeCLT_1.20.0/CMake/bin
+  $STM32_CUBECLT_HOME/GNU-tools-for-STM32/bin
+  $STM32_CUBECLT_HOME/STM32CubeProgrammer/bin
+  $STM32_CUBECLT_HOME/CMake/bin
   $path
 )
-
-export STM32CubeMX_PATH=/Applications/STMicroelectronics/STM32CubeMX.app/Contents/Resources

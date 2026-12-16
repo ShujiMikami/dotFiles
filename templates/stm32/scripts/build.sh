@@ -21,3 +21,7 @@ cd "$PROJECT_ROOT"
 cmake --preset "$BUILD_TYPE" -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 
 cmake --build --preset "$BUILD_TYPE"
+
+if [[ ! -f "$PROJECT_ROOT/compile_commands.json" ]]; then
+  ln -sf "$PROJECT_ROOT/build/Debug/compile_commands.json" "$PROJECT_ROOT/compile_commands.json"
+fi

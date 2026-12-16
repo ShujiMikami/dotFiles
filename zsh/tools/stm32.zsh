@@ -15,9 +15,11 @@ if [[ -d "$STM32_CUBEMX_HOME" ]]; then
 fi
 
 # STM32CubeCLT
-path=(
-  $STM32_CUBECLT_HOME/GNU-tools-for-STM32/bin
-  $STM32_CUBECLT_HOME/STM32CubeProgrammer/bin
-  $STM32_CUBECLT_HOME/CMake/bin
-  $path
-)
+if [[ -d "$STM32_CUBECLT_HOME" ]]; then
+  path=(
+    $STM32_CUBECLT_HOME/GNU-tools-for-STM32/bin
+    $STM32_CUBECLT_HOME/STM32CubeProgrammer/bin
+    $STM32_CUBECLT_HOME/CMake/bin
+    $path
+  )
+fi

@@ -13,6 +13,42 @@
                 "isDefault": true
             },
             "problemMatcher": "$gcc"
+        },
+        {
+            "label": "start remote debug",
+            "type": "shell",
+            "command": "scripts/debug/debug_remote_start.sh",
+            "args": [
+                "${config:stm32.debug.remotehost}",
+                "${config:stm32.device}",
+                "${config:stm32.debug.localport}"
+            ],
+            "options": {
+              "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "stop remote debug",
+            "type": "shell",
+            "command": "scripts/debug/debug_remote_stop.sh",
+            "args": [
+                "${config:stm32.debug.remotehost}",
+                "${config:stm32.debug.localport}"
+            ],
+            "options": {
+              "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "prepare remote debug",
+            "dependsOrder": "sequence",
+            "dependsOn": [
+              "build",
+              "start remote debug"
+            ],
+            "problemMatcher": []
         }
     ]
 }

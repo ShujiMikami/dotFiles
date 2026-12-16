@@ -5,5 +5,11 @@
 
     "editor.tabSize": 2,
 
-    "editor.insertSpaces": true
+    "editor.insertSpaces": true,
+
+    "stm32.device": "STM32L476RG",
+    "stm32.openocd.interface": "stlink.cfg",
+    "stm32.openocd.target": "stm32l4*.cfg",
+    "stm32.debug.remotehost": "linux2",
+    "stm32.debug.localport": "3333"
 }

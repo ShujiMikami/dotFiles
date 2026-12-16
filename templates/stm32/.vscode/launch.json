@@ -2,24 +2,52 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "STM32 Debug",
+            "name": "STM32 Debug(Local)",
             "cwd": "${workspaceFolder}",
-            "executable": "${workspaceFolder}/build/Debug/STM32TestProj.elf",
+            "executable": "${workspaceFolder}/build/Debug/${workspaceFolderBasename}.elf",
             "request": "launch",
             "type": "cortex-debug",
 
             "servertype": "openocd",
 
-            "device": "STM32L476RG",
+            "device": "${config:stm32.device}",
 
             "configFiles": [
-                "interface/stlink.cfg",
-                "target/stm32l4x.cfg"
+                "interface/${config:stm32.openocd.interface}",
+                "target/${config:stm32.openocd.target}"
             ],
 
             "runToEntryPoint": "main",
 
             "preLaunchTask": "build"
+        },
+        {
+            "name": "STM32 Debug(Remote)",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/Debug/${workspaceFolderBasename}.elf",
+            "request": "launch",
+            "type": "cortex-debug",
+
+            "servertype": "external",
+            "gdbTarget": "127.0.0.1:3333",
+
+            "device": "${config:stm32.device}",
+
+            "overrideLaunchCommans": [
+              "monitor reset halt",
+              "load",
+              "monitor reset halt"
+            ],
+
+            "configFiles": [
+                "interface/${config:stm32.openocd.interface}",
+                "target/${config:stm32.openocd.target}"
+            ],
+
+            "runToEntryPoint": "main",
+
+            "preLaunchTask": "prepare remote debug",
+            "postDebugTask": "stop remote debug"
         }
     ]
 }

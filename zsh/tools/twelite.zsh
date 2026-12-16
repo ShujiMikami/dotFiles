@@ -1,2 +1,6 @@
 # TWELITE SDK
-export MWSDK_ROOT="/Users/shuji/workspace/MWSTAGE202508_macOS_R2/MWSDK"
+export MWSTAGE_HOME="$HOME/tools/MWSTAGE"
+
+if [[ -d "$MWSTAGE_HOME" ]]; then
+  export MWSDK_ROOT="$HOME/tools/MWSDK"
+fi
